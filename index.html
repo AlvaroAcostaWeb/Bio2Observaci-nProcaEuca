@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Completo: Células</title>
+<style>
+body { font-family: Arial; text-align:center; background: linear-gradient(45deg,#4facfe,#00f2fe,#43e97b); color:white; }
+.caja { background:white; color:black; padding:20px; border-radius:15px; max-width:650px; margin:40px auto; }
+h1 { margin-bottom:10px; }
+button { display:block; margin:10px auto; padding:12px; border:none; border-radius:10px; width:85%; cursor:pointer; font-weight:bold; }
+.correcta { background:green; color:white }
+.incorrecta { background:red; color:white }
+</style>
+</head>
+<body>
+<div class="caja">
+<h1>🧬 Quiz: Células Procariotas y Eucariotas (Completo)</h1>
+<h2 id="pregunta"></h2>
+<p id="tiempo"></p>
+<div id="opciones"></div>
+<p id="explicacion"></p>
+</div>
+
+<script>
+const preguntas = [
+{p:"¿Qué tipo de células pueden vivir en ambientes extremos?",o:["Eucariotas","Procariotas","Ambas"],c:"Procariotas",e:"Pueden sobrevivir a condiciones extremas de temperatura y presión."},
+{p:"¿Cuál es el tamaño aproximado de las procariotas?",o:["0,5 a 5 µm","10 a 100 µm","1 cm"],c:"0,5 a 5 µm",e:"Son mucho más pequeñas que las eucariotas."},
+{p:"¿Dónde se ubica el ADN en procariotas?",o:["Núcleo","Nucleoide","Mitocondria"],c:"Nucleoide",e:"Se encuentra libre en el citoplasma."},
+{p:"¿Qué estructura produce proteínas?",o:["Ribosoma","Núcleo","Golgi"],c:"Ribosoma",e:"Los ribosomas sintetizan proteínas."},
+{p:"¿Qué estructura regula el intercambio con el exterior?",o:["Membrana plasmática","Núcleo","Flagelo"],c:"Membrana plasmática",e:"Controla entrada y salida de sustancias."},
+{p:"¿Qué da rigidez a la célula procariota?",o:["Pared celular","Cápsula","Citoplasma"],c:"Pared celular",e:"Le aporta forma y protección."},
+{p:"¿Qué función tienen los pili?",o:["Respiración","Adherencia","Fotosíntesis"],c:"Adherencia",e:"Permiten adherirse e intercambiar material."},
+{p:"¿Qué estructura permite el movimiento en procariotas?",o:["Flagelo","Núcleo","Vacuola"],c:"Flagelo",e:"Funciona como motor celular."},
+{p:"¿Cuál es la principal característica de las eucariotas?",o:["Sin núcleo","Con núcleo","Sin ADN"],c:"Con núcleo",e:"Poseen núcleo definido."},
+{p:"¿Dónde está el ADN en eucariotas?",o:["Citoplasma","Núcleo","Cloroplasto"],c:"Núcleo",e:"Está protegido dentro de una membrana."},
+{p:"¿Qué son las organelas?",o:["Tejidos","Compartimentos internos","Moléculas"],c:"Compartimentos internos",e:"Permiten funciones especializadas."},
+{p:"¿Qué estructura mantiene la forma celular?",o:["Citoesqueleto","Membrana","Ribosoma"],c:"Citoesqueleto",e:"Es una red de soporte interno."},
+{p:"¿Qué permite la pluricelularidad?",o:["Separación","Unión celular","Reproducción"],c:"Unión celular",e:"Las células permanecen unidas formando tejidos."},
+{p:"¿Qué tipo celular puede especializarse?",o:["Procariota","Eucariota","Virus"],c:"Eucariota",e:"Se diferencian en funciones específicas."},
+{p:"¿Qué organela produce energía?",o:["Mitocondria","Núcleo","Lisosoma"],c:"Mitocondria",e:"Realiza respiración celular."},
+{p:"¿Qué hacen los peroxisomas?",o:["Producen ADN","Eliminan toxinas","Fotosíntesis"],c:"Eliminan toxinas",e:"Transforman sustancias dañinas."},
+{p:"¿Qué función cumplen las vacuolas?",o:["Movimiento","Almacenamiento","Síntesis ADN"],c:"Almacenamiento",e:"Guardan agua y nutrientes."},
+{p:"¿Qué hace el aparato de Golgi?",o:["Digestion","Distribución","Movimiento"],c:"Distribución",e:"Procesa y distribuye proteínas."},
+{p:"¿Qué sintetiza el RER?",o:["Proteínas","Lípidos","ADN"],c:"Proteínas",e:"Tiene ribosomas adheridos."},
+{p:"¿Qué tipo de célula tiene cloroplastos?",o:["Animal","Vegetal","Procariota"],c:"Vegetal",e:"Permiten la fotosíntesis."}
+];
+
+let i=0, tiempo=8, fase="jugar";
+
+function cargar(){
+let p=preguntas[i];
+document.getElementById("pregunta").innerText=p.p;
+document.getElementById("explicacion").innerText="";
+let div=document.getElementById("opciones"); div.innerHTML="";
+p.o.forEach(op=>{
+let b=document.createElement("button");
+b.innerText=op;
+b.onclick=()=>elegir(op);
+div.appendChild(b);
+});
+}
+
+function elegir(op){
+if(fase!="jugar")return;
+fase="respuesta";
+let p=preguntas[i];
+document.querySelectorAll("button").forEach(b=>{
+if(b.innerText===p.c)b.className="correcta";
+if(b.innerText===op && op!==p.c)b.className="incorrecta";
+});
+document.getElementById("explicacion").innerText="✅ "+p.c+" — "+p.e;
+tiempo=8;
+}
+
+setInterval(()=>{
+document.getElementById("tiempo").innerText="⏱ "+tiempo+" s";
+if(tiempo==0){
+if(fase=="jugar")elegir("");
+else{ i=(i+1)%preguntas.length; fase="jugar"; cargar(); }
+tiempo=8;
+}
+tiempo--;
+},1000);
+
+cargar();
+</script>
+</body>
+</html>
